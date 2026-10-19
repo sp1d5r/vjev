@@ -67,7 +67,7 @@ These last ones need training data.
 ## Survival results
 
 Brand matters most.
-Nine brands kept no ad for 60 days (Suno ran 70 ads in August, each for about 5 days).
+11 of 22 brands kept no ad for 60 days, including Claude, ChatGPT and Cursor (Suno ran 70 ads in August, each for about 5 days).
 Zapier kept 81%, Runway 56%.
 So raw "format X survives longer" tables mostly show which brands use format X.
 
