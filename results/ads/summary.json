@@ -1,0 +1,727 @@
+{
+ "n_ads": 777,
+ "n_ads_mixed_brands": 401,
+ "mixed_brands": [
+  "CapCut",
+  "ElevenLabs",
+  "Genspark",
+  "Grammarly",
+  "Notion",
+  "OpusClip",
+  "Otter.ai",
+  "Runway",
+  "Speechify",
+  "Synthesia",
+  "Zapier"
+ ],
+ "n_brands": 22,
+ "survival_rate": 0.16,
+ "is_ad_auc_vs_funqa": 0.983,
+ "p_ad_mean": {
+  "ads": 0.822,
+  "funqa": 0.117
+ },
+ "hook_strength_auc_for_survival": 0.662,
+ "hook_strength_auc_within_brand": 0.577,
+ "p_ai_auc_within_brand": 0.581,
+ "product_s_auc_within_brand": 0.537,
+ "mixed_by_format": [
+  {
+   "group": "demo",
+   "n": 142,
+   "share": 0.354,
+   "survived": 0.38,
+   "ci95": [
+    0.305,
+    0.462
+   ],
+   "lift_vs_brand": 0.032
+  },
+  {
+   "group": "ugc",
+   "n": 137,
+   "share": 0.342,
+   "survived": 0.234,
+   "ci95": [
+    0.171,
+    0.311
+   ],
+   "lift_vs_brand": -0.02
+  },
+  {
+   "group": "animation",
+   "n": 58,
+   "share": 0.145,
+   "survived": 0.397,
+   "ci95": [
+    0.281,
+    0.525
+   ],
+   "lift_vs_brand": 0.017
+  },
+  {
+   "group": "cinematic",
+   "n": 38,
+   "share": 0.095,
+   "survived": 0.289,
+   "ci95": [
+    0.17,
+    0.448
+   ],
+   "lift_vs_brand": -0.075
+  },
+  {
+   "group": "skit",
+   "n": 19,
+   "share": 0.047,
+   "survived": 0.053,
+   "ci95": [
+    0.009,
+    0.246
+   ],
+   "lift_vs_brand": -0.04
+  },
+  {
+   "group": "testimonial",
+   "n": 6,
+   "share": 0.015,
+   "survived": 0.5,
+   "ci95": [
+    0.188,
+    0.812
+   ],
+   "lift_vs_brand": 0.166
+  },
+  {
+   "group": "text",
+   "n": 1,
+   "share": 0.002,
+   "survived": 0.0,
+   "ci95": [
+    0.0,
+    0.793
+   ],
+   "lift_vs_brand": -0.088
+  }
+ ],
+ "mixed_by_hook": [
+  {
+   "group": "visual",
+   "n": 130,
+   "share": 0.324,
+   "survived": 0.262,
+   "ci95": [
+    0.194,
+    0.343
+   ],
+   "lift_vs_brand": 0.001
+  },
+  {
+   "group": "result",
+   "n": 88,
+   "share": 0.219,
+   "survived": 0.443,
+   "ci95": [
+    0.344,
+    0.547
+   ],
+   "lift_vs_brand": 0.028
+  },
+  {
+   "group": "talking",
+   "n": 70,
+   "share": 0.175,
+   "survived": 0.257,
+   "ci95": [
+    0.169,
+    0.37
+   ],
+   "lift_vs_brand": -0.031
+  },
+  {
+   "group": "problem",
+   "n": 68,
+   "share": 0.17,
+   "survived": 0.294,
+   "ci95": [
+    0.199,
+    0.411
+   ],
+   "lift_vs_brand": -0.01
+  },
+  {
+   "group": "claim",
+   "n": 33,
+   "share": 0.082,
+   "survived": 0.273,
+   "ci95": [
+    0.151,
+    0.442
+   ],
+   "lift_vs_brand": 0.016
+  },
+  {
+   "group": "question",
+   "n": 7,
+   "share": 0.017,
+   "survived": 0.429,
+   "ci95": [
+    0.158,
+    0.75
+   ],
+   "lift_vs_brand": 0.064
+  },
+  {
+   "group": "logo",
+   "n": 5,
+   "share": 0.012,
+   "survived": 0.2,
+   "ci95": [
+    0.036,
+    0.624
+   ],
+   "lift_vs_brand": -0.154
+  }
+ ],
+ "mixed_by_product_time": [
+  {
+   "group": "0-2 s",
+   "n": 194,
+   "share": 0.484,
+   "survived": 0.32,
+   "ci95": [
+    0.258,
+    0.388
+   ],
+   "lift_vs_brand": -0.012
+  },
+  {
+   "group": "2-6 s",
+   "n": 132,
+   "share": 0.329,
+   "survived": 0.333,
+   "ci95": [
+    0.259,
+    0.417
+   ],
+   "lift_vs_brand": 0.035
+  },
+  {
+   "group": "15 s+",
+   "n": 42,
+   "share": 0.105,
+   "survived": 0.262,
+   "ci95": [
+    0.153,
+    0.411
+   ],
+   "lift_vs_brand": -0.013
+  },
+  {
+   "group": "6-15 s",
+   "n": 33,
+   "share": 0.082,
+   "survived": 0.212,
+   "ci95": [
+    0.107,
+    0.378
+   ],
+   "lift_vs_brand": -0.05
+  }
+ ],
+ "by_format": [
+  {
+   "group": "demo",
+   "n": 289,
+   "share": 0.372,
+   "survived": 0.187,
+   "ci95": [
+    0.146,
+    0.236
+   ],
+   "lift_vs_brand": 0.016
+  },
+  {
+   "group": "ugc",
+   "n": 282,
+   "share": 0.363,
+   "survived": 0.113,
+   "ci95": [
+    0.082,
+    0.156
+   ],
+   "lift_vs_brand": -0.01
+  },
+  {
+   "group": "animation",
+   "n": 83,
+   "share": 0.107,
+   "survived": 0.277,
+   "ci95": [
+    0.192,
+    0.382
+   ],
+   "lift_vs_brand": 0.012
+  },
+  {
+   "group": "cinematic",
+   "n": 71,
+   "share": 0.091,
+   "survived": 0.155,
+   "ci95": [
+    0.089,
+    0.257
+   ],
+   "lift_vs_brand": -0.04
+  },
+  {
+   "group": "skit",
+   "n": 34,
+   "share": 0.044,
+   "survived": 0.029,
+   "ci95": [
+    0.005,
+    0.149
+   ],
+   "lift_vs_brand": -0.022
+  },
+  {
+   "group": "text",
+   "n": 11,
+   "share": 0.014,
+   "survived": 0.0,
+   "ci95": [
+    0.0,
+    0.259
+   ],
+   "lift_vs_brand": -0.008
+  },
+  {
+   "group": "testimonial",
+   "n": 7,
+   "share": 0.009,
+   "survived": 0.429,
+   "ci95": [
+    0.158,
+    0.75
+   ],
+   "lift_vs_brand": 0.142
+  }
+ ],
+ "by_hook": [
+  {
+   "group": "visual",
+   "n": 266,
+   "share": 0.342,
+   "survived": 0.128,
+   "ci95": [
+    0.093,
+    0.173
+   ],
+   "lift_vs_brand": 0.001
+  },
+  {
+   "group": "result",
+   "n": 154,
+   "share": 0.198,
+   "survived": 0.253,
+   "ci95": [
+    0.191,
+    0.327
+   ],
+   "lift_vs_brand": 0.016
+  },
+  {
+   "group": "problem",
+   "n": 128,
+   "share": 0.165,
+   "survived": 0.156,
+   "ci95": [
+    0.103,
+    0.229
+   ],
+   "lift_vs_brand": -0.006
+  },
+  {
+   "group": "talking",
+   "n": 125,
+   "share": 0.161,
+   "survived": 0.144,
+   "ci95": [
+    0.093,
+    0.216
+   ],
+   "lift_vs_brand": -0.017
+  },
+  {
+   "group": "claim",
+   "n": 53,
+   "share": 0.068,
+   "survived": 0.17,
+   "ci95": [
+    0.092,
+    0.292
+   ],
+   "lift_vs_brand": 0.01
+  },
+  {
+   "group": "logo",
+   "n": 28,
+   "share": 0.036,
+   "survived": 0.036,
+   "ci95": [
+    0.006,
+    0.177
+   ],
+   "lift_vs_brand": -0.027
+  },
+  {
+   "group": "question",
+   "n": 23,
+   "share": 0.03,
+   "survived": 0.13,
+   "ci95": [
+    0.045,
+    0.321
+   ],
+   "lift_vs_brand": 0.019
+  }
+ ],
+ "by_product_time": [
+  {
+   "group": "0-2 s",
+   "n": 346,
+   "share": 0.445,
+   "survived": 0.179,
+   "ci95": [
+    0.142,
+    0.223
+   ],
+   "lift_vs_brand": -0.007
+  },
+  {
+   "group": "2-6 s",
+   "n": 299,
+   "share": 0.385,
+   "survived": 0.147,
+   "ci95": [
+    0.111,
+    0.192
+   ],
+   "lift_vs_brand": 0.015
+  },
+  {
+   "group": "15 s+",
+   "n": 69,
+   "share": 0.089,
+   "survived": 0.159,
+   "ci95": [
+    0.091,
+    0.263
+   ],
+   "lift_vs_brand": -0.008
+  },
+  {
+   "group": "6-15 s",
+   "n": 63,
+   "share": 0.081,
+   "survived": 0.111,
+   "ci95": [
+    0.055,
+    0.212
+   ],
+   "lift_vs_brand": -0.026
+  }
+ ],
+ "by_face_open": [
+  {
+   "group": true,
+   "n": 564,
+   "share": 0.726,
+   "survived": 0.135,
+   "ci95": [
+    0.109,
+    0.165
+   ],
+   "lift_vs_brand": -0.012
+  },
+  {
+   "group": false,
+   "n": 213,
+   "share": 0.274,
+   "survived": 0.225,
+   "ci95": [
+    0.174,
+    0.286
+   ],
+   "lift_vs_brand": 0.033
+  }
+ ],
+ "by_speech": [
+  {
+   "group": true,
+   "n": 601,
+   "share": 0.773,
+   "survived": 0.143,
+   "ci95": [
+    0.117,
+    0.173
+   ],
+   "lift_vs_brand": -0.007
+  },
+  {
+   "group": false,
+   "n": 176,
+   "share": 0.227,
+   "survived": 0.216,
+   "ci95": [
+    0.162,
+    0.282
+   ],
+   "lift_vs_brand": 0.023
+  }
+ ],
+ "by_music": [
+  {
+   "group": true,
+   "n": 593,
+   "share": 0.763,
+   "survived": 0.17,
+   "ci95": [
+    0.142,
+    0.203
+   ],
+   "lift_vs_brand": 0.007
+  },
+  {
+   "group": false,
+   "n": 184,
+   "share": 0.237,
+   "survived": 0.125,
+   "ci95": [
+    0.085,
+    0.181
+   ],
+   "lift_vs_brand": -0.024
+  }
+ ],
+ "by_text": [
+  {
+   "group": true,
+   "n": 776,
+   "share": 0.999,
+   "survived": 0.16,
+   "ci95": [
+    0.136,
+    0.187
+   ],
+   "lift_vs_brand": 0.0
+  },
+  {
+   "group": false,
+   "n": 1,
+   "share": 0.001,
+   "survived": 0.0,
+   "ci95": [
+    0.0,
+    0.793
+   ],
+   "lift_vs_brand": -0.309
+  }
+ ],
+ "by_ai": [
+  {
+   "group": false,
+   "n": 422,
+   "share": 0.543,
+   "survived": 0.128,
+   "ci95": [
+    0.099,
+    0.163
+   ],
+   "lift_vs_brand": -0.009
+  },
+  {
+   "group": true,
+   "n": 355,
+   "share": 0.457,
+   "survived": 0.197,
+   "ci95": [
+    0.159,
+    0.242
+   ],
+   "lift_vs_brand": 0.011
+  }
+ ],
+ "by_brand": [
+  {
+   "brand": "Suno",
+   "n": 70,
+   "survived": 0.0
+  },
+  {
+   "brand": "CapCut",
+   "n": 68,
+   "survived": 0.309
+  },
+  {
+   "brand": "Speechify",
+   "n": 63,
+   "survived": 0.032
+  },
+  {
+   "brand": "Runway",
+   "n": 55,
+   "survived": 0.564
+  },
+  {
+   "brand": "Luma AI",
+   "n": 54,
+   "survived": 0.0
+  },
+  {
+   "brand": "Kimi AI",
+   "n": 54,
+   "survived": 0.0
+  },
+  {
+   "brand": "Grammarly",
+   "n": 46,
+   "survived": 0.391
+  },
+  {
+   "brand": "Manus",
+   "n": 40,
+   "survived": 0.0
+  },
+  {
+   "brand": "Claude",
+   "n": 37,
+   "survived": 0.0
+  },
+  {
+   "brand": "ElevenLabs",
+   "n": 34,
+   "survived": 0.088
+  },
+  {
+   "brand": "Synthesia",
+   "n": 33,
+   "survived": 0.273
+  },
+  {
+   "brand": "Cursor",
+   "n": 29,
+   "survived": 0.0
+  },
+  {
+   "brand": "OpenAI",
+   "n": 28,
+   "survived": 0.0
+  },
+  {
+   "brand": "ChatGPT",
+   "n": 26,
+   "survived": 0.0
+  },
+  {
+   "brand": "Notion",
+   "n": 25,
+   "survived": 0.24
+  },
+  {
+   "brand": "Genspark",
+   "n": 22,
+   "survived": 0.182
+  },
+  {
+   "brand": "OpusClip",
+   "n": 21,
+   "survived": 0.429
+  },
+  {
+   "brand": "Zapier",
+   "n": 21,
+   "survived": 0.81
+  },
+  {
+   "brand": "Replit",
+   "n": 19,
+   "survived": 0.0
+  },
+  {
+   "brand": "Otter.ai",
+   "n": 13,
+   "survived": 0.308
+  },
+  {
+   "brand": "Hedra",
+   "n": 13,
+   "survived": 0.0
+  },
+  {
+   "brand": "Lovable",
+   "n": 6,
+   "survived": 0.0
+  }
+ ],
+ "gemini_agreement": {
+  "format": {
+   "n": 199,
+   "agree": 0.739,
+   "gemini_majority": 0.377
+  },
+  "hook": {
+   "n": 199,
+   "agree": 0.452,
+   "gemini_majority": 0.246
+  },
+  "face_open": {
+   "n": 199,
+   "agree": 0.915,
+   "gemini_majority": 0.673
+  },
+  "speech": {
+   "n": 199,
+   "agree": 0.834,
+   "gemini_majority": 0.638
+  },
+  "music": {
+   "n": 199,
+   "agree": 0.874,
+   "gemini_majority": 0.744
+  },
+  "on_screen_text": {
+   "n": 199,
+   "agree": 0.99,
+   "gemini_majority": 0.99
+  },
+  "ai_generated_auc": 0.858,
+  "hook_strength_spearman": 0.276,
+  "product_time_within_2s": 0.487,
+  "product_time_spearman": 0.303,
+  "format_confusion_jev_vs_gemini": {
+   "ugc | ugc": 62,
+   "demo | demo": 52,
+   "cinematic | cinematic": 14,
+   "demo | ugc": 13,
+   "animation | animation": 11,
+   "ugc | testimonial": 7,
+   "skit | skit": 7,
+   "animation | cinematic": 5,
+   "ugc | skit": 4,
+   "demo | skit": 4,
+   "ugc | demo": 4,
+   "animation | demo": 3,
+   "skit | demo": 2,
+   "text | animation": 2,
+   "ugc | cinematic": 2,
+   "text | demo": 2,
+   "testimonial | testimonial": 1,
+   "cinematic | demo": 1,
+   "animation | text": 1,
+   "demo | cinematic": 1,
+   "demo | text": 1
+  }
+ }
+}
