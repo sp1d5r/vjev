@@ -38,8 +38,8 @@ from vjev.common import DATA, HF, _gpu_base, data_vol, hf_vol
 RELEASE = "g4-joint"  # a directory under /data/release (vjev/release.py builds them)
 PER_KEY_DAILY = 10  # videos per key per UTC day
 GLOBAL_DAILY_USD = 5.0
-GPU = "H200"
-GPU_USD_PER_HOUR = 4.54  # Modal's H200 price
+GPU = "A100-80GB"
+GPU_USD_PER_HOUR = 2.50  # Modal's A100 80 GB price
 GLOBAL_DAILY_GPU_S = GLOBAL_DAILY_USD / GPU_USD_PER_HOUR * 3600
 MAX_BYTES = 50 * 1024 * 1024
 MAX_QUESTIONS = 20
@@ -62,7 +62,7 @@ web_image = (modal.Image.debian_slim(python_version="3.12")
 
 @app.cls(image=gpu_image, gpu=GPU, volumes={DATA: data_vol, HF: hf_vol},
          secrets=[modal.Secret.from_name("huggingface")], cpu=8, memory=65536, timeout=600,
-         scaledown_window=120, min_containers=0, max_containers=1)
+         scaledown_window=30, min_containers=0, max_containers=1)
 class Scorer:
     @modal.enter()
     def load(self):
