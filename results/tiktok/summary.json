@@ -1,0 +1,217 @@
+{
+ "n_posts": 2881,
+ "n_creators": 119,
+ "within_creator": {
+  "hook_strength": {
+   "rho_within_creator": 0.0422,
+   "p": 0.029
+  },
+  "p_ai": {
+   "rho_within_creator": 0.0227,
+   "p": 0.2378
+  },
+  "p_ad": {
+   "rho_within_creator": -0.1018,
+   "p": 0.001
+  },
+  "duration_s": {
+   "rho_within_creator": 0.0207,
+   "p": 0.2787
+  },
+  "face_open": {
+   "rho_within_creator": 0.0446,
+   "p": 0.1499
+  },
+  "speech": {
+   "rho_within_creator": 0.0736,
+   "p": 0.011
+  },
+  "music": {
+   "rho_within_creator": -0.0826,
+   "p": 0.001
+  },
+  "on_screen_text": {
+   "rho_within_creator": -0.0317,
+   "p": 0.2238
+  }
+ },
+ "hook_strength_vs_duration_rho": -0.0993,
+ "hook_strength_quartiles": {
+  "top_quarter_mean_pct": 0.504,
+  "bottom_quarter_mean_pct": 0.471,
+  "n_each": 690
+ },
+ "by_format": [
+  {
+   "group": "ugc",
+   "n": 2119,
+   "share": 0.736,
+   "mean_pct": 0.499
+  },
+  {
+   "group": "skit",
+   "n": 553,
+   "share": 0.192,
+   "mean_pct": 0.519
+  },
+  {
+   "group": "demo",
+   "n": 80,
+   "share": 0.028,
+   "mean_pct": 0.521
+  },
+  {
+   "group": "text",
+   "n": 67,
+   "share": 0.023,
+   "mean_pct": 0.445
+  },
+  {
+   "group": "cinematic",
+   "n": 52,
+   "share": 0.018,
+   "mean_pct": 0.346
+  },
+  {
+   "group": "animation",
+   "n": 9,
+   "share": 0.003,
+   "mean_pct": 0.325
+  },
+  {
+   "group": "testimonial",
+   "n": 1,
+   "share": 0.0,
+   "mean_pct": 0.924
+  }
+ ],
+ "by_hook": [
+  {
+   "group": "talking",
+   "n": 1330,
+   "share": 0.462,
+   "mean_pct": 0.498
+  },
+  {
+   "group": "visual",
+   "n": 1111,
+   "share": 0.386,
+   "mean_pct": 0.5
+  },
+  {
+   "group": "problem",
+   "n": 157,
+   "share": 0.054,
+   "mean_pct": 0.52
+  },
+  {
+   "group": "result",
+   "n": 120,
+   "share": 0.042,
+   "mean_pct": 0.482
+  },
+  {
+   "group": "question",
+   "n": 99,
+   "share": 0.034,
+   "mean_pct": 0.495
+  },
+  {
+   "group": "claim",
+   "n": 64,
+   "share": 0.022,
+   "mean_pct": 0.503
+  }
+ ],
+ "by_face_open": [
+  {
+   "group": true,
+   "n": 2591,
+   "share": 0.899,
+   "mean_pct": 0.499
+  },
+  {
+   "group": false,
+   "n": 290,
+   "share": 0.101,
+   "mean_pct": 0.498
+  }
+ ],
+ "hook_strength_by_niche": [
+  {
+   "niche": "food_cooking",
+   "n": 146,
+   "rho": 0.231
+  },
+  {
+   "niche": "science_education",
+   "n": 50,
+   "rho": 0.183
+  },
+  {
+   "niche": "personal_finance",
+   "n": 159,
+   "rho": 0.14
+  },
+  {
+   "niche": "comedy_skits",
+   "n": 333,
+   "rho": 0.115
+  },
+  {
+   "niche": "beauty_makeup",
+   "n": 196,
+   "rho": 0.072
+  },
+  {
+   "niche": "sports",
+   "n": 74,
+   "rho": 0.045
+  },
+  {
+   "niche": "relationships_dating",
+   "n": 147,
+   "rho": 0.041
+  },
+  {
+   "niche": "fashion",
+   "n": 266,
+   "rho": 0.039
+  },
+  {
+   "niche": "pets_animals",
+   "n": 121,
+   "rho": 0.037
+  },
+  {
+   "niche": "business_entrepreneur",
+   "n": 124,
+   "rho": 0.026
+  },
+  {
+   "niche": "fitness",
+   "n": 122,
+   "rho": 0.016
+  },
+  {
+   "niche": "gaming",
+   "n": 100,
+   "rho": 0.01
+  },
+  {
+   "niche": "parenting_family",
+   "n": 196,
+   "rho": -0.019
+  },
+  {
+   "niche": "books",
+   "n": 292,
+   "rho": -0.042
+  },
+  {
+   "niche": "tech_gadgets",
+   "n": 173,
+   "rho": -0.061
+  }
+ ]
+}
