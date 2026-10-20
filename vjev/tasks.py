@@ -13,6 +13,7 @@ and `noul` questions, and a distribution over time bins for `moment` questions.
     vs       sound (choice, 8 people sounds)                VGGSound, the clean audio test
     fqc      FunQA creative moments only                    held-out question family (G4)
     vsl      laughing (noul) on VGGSound clips              a question never trained on (G4)
+    tt       views (score, 10 levels)                       TikTok views within creator (internal)
 """
 
 from __future__ import annotations
@@ -27,7 +28,7 @@ from vjev.questions import VF_QUESTIONS, record_for, vf_record
 # Decode settings per task: (fps, uses audio). They must match how the clips were decoded.
 TASKS = {"snapugc": (2.0, True), "vf": (8.0, False), "gv": (8.0, False), "qv": (1.0, True),
          "fq": (2.0, True), "vfai": (8.0, False), "vs": (2.0, True), "fqc": (2.0, True),
-         "vsl": (2.0, True)}
+         "vsl": (2.0, True), "tt": (2.0, True)}
 # Tasks that reuse another task's index: vfai asks GenVideo's question of VideoFeedback clips.
 INDEX_OF = {"vfai": "vf", "fqc": "fq", "vsl": "vs"}
 # G4 holds out FunQA's creative moments (C1) from training and asks them as `fqc`.
@@ -166,6 +167,11 @@ def _make_item(task: str, rec: dict, n_frames: int, duration: float, edges: list
         # choice options are sorted by key, so the target is the label's rank in that order.
         return Item(record, fps, use_audio, {"sound": sorted(CLASSES).index(rec["label"])},
                     {"sound": "choice"}, {"sound": {}})
+    if task == "tt":
+        from vjev import tiktok
+
+        return Item(tiktok.record(rec, duration), fps, use_audio, {"views": tiktok.level(rec["pct"])},
+                    {"views": "score"}, {"views": {"raw": rec["pct"], "edges": tiktok.EDGES}})
     if task == "vsl":
         record = {"state": {}, "questions": {"laughing": {
             "type": "noul", "instructions": "Can you hear someone laughing in this clip?",

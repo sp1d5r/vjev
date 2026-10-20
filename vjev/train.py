@@ -183,6 +183,15 @@ def train(cfg: dict) -> dict:
 
     net, _ = model.load(path, cfg["lora_r"], cfg["lora_alpha"],
                         vision_lora=cfg.get("vision_lora", False))
+    if cfg.get("init_run"):  # continue from a trained run's LoRA and head, e.g. g4-joint
+        from peft import set_peft_model_state_dict
+
+        init = torch.load(root / "ckpt" / cfg["init_run"] / "best.pt", map_location="cuda",
+                          weights_only=False)
+        assert (init["cfg"]["lora_r"], init["cfg"]["lora_alpha"]) == (cfg["lora_r"], cfg["lora_alpha"])
+        set_peft_model_state_dict(net.thinker, init["lora"])
+        net.head.load_state_dict(init["head"])
+        del init
     lora = [p for p in net.thinker.parameters() if p.requires_grad]
     opt = torch.optim.AdamW([
         {"params": lora, "lr": cfg["lr_lora"]},
@@ -210,7 +219,7 @@ def train(cfg: dict) -> dict:
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lr_scale)
     names = {"snapugc": "SnapUGC retention", "vf": "VideoFeedback (5 quality scores)",
              "gv": "GenVideo (real or AI)", "qv": "QVHighlights (moments)",
-             "fq": "FunQA (moments)", "vs": "VGGSound (sounds)"}
+             "fq": "FunQA (moments)", "vs": "VGGSound (sounds)", "tt": "TikTok views"}
     what = " + ".join(names.get(t, t) for t in task.split("+"))
     notes = (f"{what}. Qwen3-Omni with "
              f"{'video and audio' if cfg['audio'] else 'video only (no audio)'}, "
@@ -301,7 +310,8 @@ def main(train_limit: int = 200, val_limit: int = 50, epochs: float = 1.0, max_s
          lora_alpha: int = 128, smoothing: float = 0.05, brier_w: float = 1.0,
          emd_w: float = 1.0, eval_every: int = 100, audio: bool = True, seed: int = 0,
          vision_lora: bool = False, task: str = "snapugc", run_name: str = "",
-         train_limits: str = "", held_out: bool = False, wording: str = "canonical"):
+         train_limits: str = "", held_out: bool = False, wording: str = "canonical",
+         init_run: str = ""):
     cfg = {k: v for k, v in locals().items()}
     cfg["run_name"] = run_name or (
         f"omni-{'av' if audio else 'v'}-n{train_limit}-r{lora_r}-{time.strftime('%m%d-%H%M')}")
