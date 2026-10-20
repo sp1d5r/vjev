@@ -8,3 +8,4 @@ data/
 *.mp4
 .claude/
 results/ads/raw/
+.secrets/
