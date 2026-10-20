@@ -5,8 +5,8 @@
     uv run modal run vjev/tiktok.py::preprocess_tt     # decode 60 s at 2 fps, 336 px, plus audio
 
 Data: Retina's TikTok dataset (~/agent-workspace/retina/main/tiktok-dataset, README there),
-public posts scraped through Apify, 7 to 60 days old when collected. Not licensed for release:
-models trained on it stay internal (see results/tiktok/README.md).
+public posts scraped through Apify, 7 to 60 days old when collected. The videos are never
+redistributed; weights trained on them may be published (Elijah's call, 2026-10-20).
 Target: views_pct_within_creator, the post's views percentile among its creator's posts.
 Split by creator, so test creators are never seen in training. Test is 60 of the 120 creators of the
 untrained baseline (results/tiktok/sample.jsonl), so the two compare on the same people.
