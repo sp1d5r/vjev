@@ -26,7 +26,7 @@ image = (
     .apt_install("ffmpeg")
     .pip_install("torch==2.11.0", "torchvision", "transformers==5.10.2", "peft", "accelerate",
                  "safetensors", "huggingface_hub", "hf_transfer", "pillow", "numpy>=2.0",
-                 "requests")
+                 "requests", "boto3")
     .env({"HF_HOME": "/hf", "HF_HUB_ENABLE_HF_TRANSFER": "1"})
     .add_local_dir(NODE, "/node/videojev")
     .add_local_python_source("ads_questions")
@@ -128,6 +128,11 @@ def download(rows: list[dict]) -> dict:
 @app.function(image=image, gpu="H200", volumes={"/data": data, "/hf": hf}, timeout=4 * 3600,
               memory=65536, cpu=8)
 def score(paths: list[str]) -> list[dict]:
+    return run_score(paths, questions())
+
+
+def run_score(paths: list[str], groups: dict[str, dict]) -> list[dict]:
+    """Ask `groups` (shaped like questions()) about each video, inside a GPU container."""
     import sys
     from concurrent.futures import ThreadPoolExecutor
 
@@ -141,7 +146,6 @@ def score(paths: list[str]) -> list[dict]:
     from vjev import model as vm
 
     net, proc = engine.load("sp1d5r/video-jev", "bf16")
-    groups = questions()
 
     def decode(path: str):
         try:
