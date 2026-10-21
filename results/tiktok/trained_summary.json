@@ -1,0 +1,35 @@
+{
+ "trained_all_test_posts": {
+  "n": 3013,
+  "creators": 59,
+  "rho_within_creator": 0.1114,
+  "p": 0.001,
+  "quartiles": {
+   "top_quarter_mean_pct": 0.539,
+   "bottom_quarter_mean_pct": 0.452,
+   "n_each": 729
+  }
+ },
+ "same_posts": {
+  "n": 1431,
+  "creators": 59,
+  "trained": {
+   "rho_within_creator": 0.1266,
+   "p": 0.001
+  },
+  "untrained_hook": {
+   "rho_within_creator": 0.0807,
+   "p": 0.003
+  },
+  "trained_quartiles": {
+   "top_quarter_mean_pct": 0.546,
+   "bottom_quarter_mean_pct": 0.455,
+   "n_each": 342
+  },
+  "untrained_quartiles": {
+   "top_quarter_mean_pct": 0.516,
+   "bottom_quarter_mean_pct": 0.453,
+   "n_each": 342
+  }
+ }
+}

@@ -2,7 +2,7 @@
 
 Run 2026-10-20.
 Goal: test Video Jev's ad questions on real performance, a cleaner target than "the ad ran 60 days" (see `results/ads/README.md`).
-Evaluation only: nothing here was used to train.
+The zero-shot sections below used nothing for training; the trained model is in its own section at the end.
 
 ## Data
 
@@ -49,3 +49,33 @@ Spearman between each answer and the views percentile, within each creator, aver
 
 - `scripts/tiktok_jev.py`: sample, copy videos R2 to the Modal volume, score (`jev.jsonl`, smoke test `jev_smoke100.jsonl`).
 - `scripts/tiktok_analyse.py`: the tables above (`summary.json`).
+
+## Trained: tt-joint (2026-10-21)
+
+**Question:** does training on views beat the untrained hook score, on creators the model never saw?
+
+**Setup:** `tt-joint`, started from `g4-joint`, trained on TikTok views plus a slice of every G4 task so the old tasks keep working.
+- Data: `vjev/tiktok.py`, split by creator: train 11,085 posts (325 creators), val 1,018 (30), test 3,169 (60).
+- Test creators are 60 of the 120 creators of the zero-shot run above, picked by hash, so both compare on the same people.
+- Question: "Compared with the same creator's other recent posts, how many views will it get?", 10 levels (deciles of the within-creator percentile).
+- Input: the post's caption and duration, plus up to 60 s at 2 fps with audio.
+- 2,023 steps, 7.7 h on one H200. Checkpoint: best mean val over all tasks (step 1,800).
+- Test scored once (`predict` on the deployed app), 3,013 posts from 59 creators (the rest failed to decode).
+
+**Results** (within-creator Spearman between the model's expected decile and the views percentile, p from 1,000 within-creator shuffles)
+
+| Signal | Posts | rho | p | Top vs bottom quarter (mean percentile) |
+|---|---|---|---|---|
+| tt-joint, all test posts | 3,013 | **0.11** | 0.001 | 53.9 vs 45.2 |
+| tt-joint, posts both models scored | 1,431 | **0.13** | 0.001 | 54.6 vs 45.5 |
+| Untrained hook strength, same posts | 1,431 | 0.08 | 0.003 | 51.6 vs 45.3 |
+
+- Trained minus untrained on the same posts: +0.046, 95% interval -0.03 to +0.12 (2,000 bootstraps over creators). It is better 88% of the time: likely, not proven.
+- Val Spearman peaked at 0.22 (step 1,200) on 200 posts; test is lower, so val was optimistic.
+- The probabilities are almost flat (each decile 0.09 to 0.11). The model ranks a creator's posts a little, but it is not confident about any one post.
+- On these 60 creators the untrained hook score does better (0.08) than on all 119 (0.04).
+- Old tasks on val (200 clips each) look like G4: visual quality 0.82, real or AI AUC 0.97, FunQA HIT@1 0.79. Not re-scored on test.
+
+**Takeaway:** views are hard to predict from the video alone, even within a creator. Training helps a little and shows the head can learn the target, but a 0.13 rank correlation is a weak signal for one post.
+
+Files: `scripts/tiktok_trained.py` (`trained_summary.json`). Predictions: `/data/preds/tt-joint-tt-test.jsonl` on the volume.
