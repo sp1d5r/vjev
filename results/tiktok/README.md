@@ -76,6 +76,14 @@ Spearman between each answer and the views percentile, within each creator, aver
 - On these 60 creators the untrained hook score does better (0.08) than on all 119 (0.04).
 - Old tasks on val (200 clips each) look like G4: visual quality 0.82, real or AI AUC 0.97, FunQA HIT@1 0.79. Not re-scored on test.
 
+**Post age explains as much as the model.**
+- Within creator, post age at snapshot alone gives rho 0.13 on all 20,737 posts, and 0.15 on the test posts: older posts have had longer to collect views.
+- The model never sees post age, and its signal is separate from it: rho with age is -0.06, and against an age-adjusted target it still gets 0.13.
+- So a large part of the target is noise to a video-only model.
+  The data size was not tested.
+
 **Takeaway:** views are hard to predict from the video alone, even within a creator. Training helps a little and shows the head can learn the target, but a 0.13 rank correlation is a weak signal for one post.
+
+Not tried (stopped here on cost): post age in the input, a half-data run to test data size, a pairwise "which post got more views" target.
 
 Files: `scripts/tiktok_trained.py` (`trained_summary.json`). Predictions: `/data/preds/tt-joint-tt-test.jsonl` on the volume.
