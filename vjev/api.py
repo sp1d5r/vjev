@@ -36,8 +36,11 @@ import modal
 from vjev.common import DATA, HF, _gpu_base, data_vol, hf_vol
 
 RELEASE = "g4-joint"  # a directory under /data/release (vjev/release.py builds them)
-PER_KEY_DAILY = 10  # videos per key per UTC day
 GLOBAL_DAILY_USD = 5.0
+# A call's price in credits, fixed up front so a cold start is never the caller's bill.
+# One credit is one token. A video is priced by the seconds read, a question by its text.
+CREDITS_PER_VIDEO_SECOND = 1000
+CREDITS_PER_QUESTION = 200
 GPU = "A100-80GB"
 GPU_USD_PER_HOUR = 2.50  # Modal's A100 80 GB price
 GLOBAL_DAILY_GPU_S = GLOBAL_DAILY_USD / GPU_USD_PER_HOUR * 3600
@@ -48,7 +51,12 @@ TYPES_OK = ("noul", "choice", "score", "moment")
 
 NODE = pathlib.Path(__file__).resolve().parent.parent / "comfyui" / "ComfyUI-VideoJev"
 app = modal.App("vjev-api")
-keys = modal.Dict.from_name("vjev-api-keys", create_if_missing=True)
+# Keys and credits: a file on this Volume (vjev/keystore.py says why not a Dict).
+state_vol = modal.Volume.from_name("vjev-api-state", create_if_missing=True)
+STATE = "/state"
+# The old Dict, read once at start so anything still in it moves to the file.
+legacy_keys = modal.Dict.from_name("vjev-api-keys", create_if_missing=True)
+# Daily counters only: an entry that expires after 7 idle days costs nothing.
 usage = modal.Dict.from_name("vjev-api-usage", create_if_missing=True)
 admin_secret = modal.Secret.from_name("vjev-api-admin")
 
@@ -113,6 +121,13 @@ def _hash(key: str) -> str:
     return hashlib.sha256(key.encode()).hexdigest()
 
 
+def _price(seconds: float, questions: dict) -> int:
+    """Credits for one call. Video seconds are the input, question text the output."""
+    text = sum(len(q.get("instructions", "")) + sum(len(c) for c in q.get("criteria") or [])
+               for q in questions.values())
+    return round(seconds * CREDITS_PER_VIDEO_SECOND) + len(questions) * CREDITS_PER_QUESTION + text
+
+
 def _today() -> str:
     return dt.datetime.now(dt.UTC).strftime("%Y-%m-%d")
 
@@ -170,11 +185,17 @@ def _check_record(rec) -> str | None:
     return None
 
 
-@app.function(image=web_image, secrets=[admin_secret], timeout=900, max_containers=1)
+@app.function(image=web_image, secrets=[admin_secret], timeout=900, max_containers=1,
+              volumes={STATE: state_vol})
 @modal.concurrent(max_inputs=20)
 @modal.asgi_app(label="vjev-api")
 def web():
     from fastapi import FastAPI, Header, HTTPException, Request
+
+    from vjev.keystore import DurableDict
+
+    keys = DurableDict(pathlib.Path(STATE) / "keys.json", commit=state_vol.commit)
+    keys.setdefault_many(legacy_keys.items())
 
     api = FastAPI(title="Video Jev trial API")
 
@@ -204,6 +225,35 @@ def web():
             keys.pop(f"k:{old['hash']}", None)
         return {"key": key, "prefix": key[:7]}
 
+    @api.post("/admin/keys/restore")
+    async def restore_key(request: Request, x_admin_secret: str | None = Header(None)):
+        """Put back a key we only know by its sha256, with its last known balance.
+
+        For keys lost with the old Dict: retina's database keeps each key's hash, so the
+        holder keeps the key they have. Idempotent on `ref`.
+        """
+        admin(x_admin_secret)
+        body = await request.json()
+        user = str(body.get("user_id") or "").strip()
+        h = str(body.get("key_sha256") or "").strip().lower()
+        prefix = str(body.get("prefix") or "").strip()
+        credits = body.get("credits", 0)
+        ref = str(body.get("ref") or "").strip()
+        if not user or len(h) != 64 or not prefix.startswith("vj_") or not ref \
+                or not isinstance(credits, int) or credits < 0:
+            raise HTTPException(400, "user_id, key_sha256, a vj_ prefix, credits >= 0 and ref "
+                                     "are required")
+        if keys.get(f"paid:{ref}") is not None:
+            return {"restored": False, "credits": keys.get(f"c:{h}", 0)}
+        if keys.get(f"u:{user}") and keys.get(f"u:{user}")["hash"] != h:
+            raise HTTPException(409, "this user already has a different key")
+        now = dt.datetime.now(dt.UTC).isoformat()
+        keys[f"k:{h}"] = {"user_id": user, "created": now, "restored": ref}
+        keys[f"u:{user}"] = {"hash": h, "prefix": prefix, "created": now}
+        keys[f"c:{h}"] = keys.get(f"c:{h}", 0) + credits
+        keys[f"paid:{ref}"] = {"user_id": user, "credits": credits}
+        return {"restored": True, "credits": keys.get(f"c:{h}", 0)}
+
     @api.delete("/admin/keys")
     async def revoke_key(user_id: str, x_admin_secret: str | None = Header(None)):
         admin(x_admin_secret)
@@ -217,8 +267,29 @@ def web():
         admin(x_admin_secret)
         u = keys.get(f"u:{user_id}")
         used = usage.get(f"{_today()}:k:{u['hash']}", 0) if u else 0
-        return {"used_today": used, "limit": PER_KEY_DAILY, "has_key": bool(u),
-                "prefix": u["prefix"] if u else None}
+        return {"used_today": used, "has_key": bool(u),
+                "prefix": u["prefix"] if u else None,
+                "credits": keys.get(f"c:{u['hash']}", 0) if u else 0}
+
+    @api.post("/admin/credits")
+    async def add_credits(request: Request, x_admin_secret: str | None = Header(None)):
+        """Add bought credits to a user's key. Idempotent on `ref`, so a retried payment adds once."""
+        admin(x_admin_secret)
+        body = await request.json()
+        user = str(body.get("user_id") or "").strip()
+        amount = body.get("credits")
+        ref = str(body.get("ref") or "").strip()
+        if not user or not isinstance(amount, int) or amount <= 0 or not ref:
+            raise HTTPException(400, "user_id, a positive integer credits, and ref are required")
+        u = keys.get(f"u:{user}")
+        if not u:
+            raise HTTPException(404, "this user has no key")
+        if keys.get(f"paid:{ref}") is not None:
+            return {"credits": keys.get(f"c:{u['hash']}", 0), "added": 0}
+        total = keys.get(f"c:{u['hash']}", 0) + amount
+        keys[f"c:{u['hash']}"] = total
+        keys[f"paid:{ref}"] = {"user_id": user, "credits": amount}
+        return {"credits": total, "added": amount}
 
     @api.post("/v1/score")
     async def score(request: Request, authorization: str | None = Header(None)):
@@ -228,12 +299,11 @@ def web():
             raise HTTPException(401, "missing or unknown API key")
         day = _today()
         used = usage.get(f"{day}:k:{h}", 0)
-        if used >= PER_KEY_DAILY:
-            raise HTTPException(429, f"this key has used its {PER_KEY_DAILY} videos for today "
-                                     "(resets at 00:00 UTC)")
+        # No free calls. A key with no credits is refused before any GPU time is spent.
+        if keys.get(f"c:{h}", 0) <= 0:
+            raise HTTPException(402, "this key has no credits; buy more at https://retina.dev/coeus/keys")
         if usage.get(f"{day}:gpu_s", 0.0) >= GLOBAL_DAILY_GPU_S:
-            raise HTTPException(429, "the trial's shared daily budget is used up; "
-                                     "try again after 00:00 UTC")
+            raise HTTPException(429, "the shared daily budget is used up; try again after 00:00 UTC")
         if int(request.headers.get("content-length") or 0) > MAX_BYTES + (1 << 20):
             raise HTTPException(413, "the video is over 50 MB")
         try:
@@ -275,7 +345,10 @@ def web():
         if "error" in out:
             raise HTTPException(400, out["error"])
         usage[f"{day}:k:{h}"] = used + 1
-        out["usage"] = {"used_today": used + 1, "limit": PER_KEY_DAILY}
+        price = _price(out.get("seconds_read", 0), body["questions"])
+        credits = max(0, keys.get(f"c:{h}", 0) - price)
+        keys[f"c:{h}"] = credits
+        out["usage"] = {"used_today": used + 1, "credits": credits, "credits_charged": price}
         return out
 
     return api
